@@ -215,9 +215,9 @@ var sampledPoints = samplingImage.stratifiedSample({
 
 Export.table.toDrive({
   collection:     sampledPoints,
-  description:    'YYYYMMDD_valleyBottom_persistence_stratifiedSample_100k',
+  description:    'YYYYMMDD_valleyBottom_persistence_stratifiedSample_75k',
   folder:         'EE_Exports',
-  fileNamePrefix: 'YYYYMMDD_valleyBottom_persistence_stratifiedSample_100k',
+  fileNamePrefix: 'YYYYMMDD_valleyBottom_persistence_stratifiedSample_75k',
   fileFormat:     'CSV'
   // Exported columns (per point):
   //   .geo                    -- point geometry (longitude, latitude)
