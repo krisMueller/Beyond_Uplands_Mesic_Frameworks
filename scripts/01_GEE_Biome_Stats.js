@@ -21,7 +21,7 @@
 // =================================================================================
 //  1. CONFIGURATION & ECOREGION DEFINITIONS
 // =================================================================================
-var ecoregions = ee.FeatureCollection("projects/ee-krismueller134/assets/Mesic/Misc/biome_clipped_reduced_eight_ecoregions")
+var ecoregions = ee.FeatureCollection("projects/ee-krismueller134/assets/shared_inputs/ecoregions_eight")
 
 var greatBasin = ["Northern Basin and Range", "Columbia Plateau"];
 var rockyMountains = ["Canadian Rockies", "Wyoming Basin", "Wasatch and Uinta Mountains", "Colorado Plateaus", "Columbia Mountains/Northern Rockies"];
@@ -38,7 +38,7 @@ var northernGreatPlains = "Northwestern Glaciated Plains";
 // The resulting 'filteredCollection' is used to create the DGO mask.
 
 {
-  var basePath = 'projects/ee-krismueller134/assets/Mesic/ch2/final_app_layers/dgoMetricsOutput_processed/';
+  var basePath = 'projects/ee-krismueller134/assets/BeyondUplands_manuscript/valley_bottom_metrics_2025_10/';
   var assetSuffixes = [
     'processed_grid_cell_0', 'processed_grid_cell_1', 'processed_grid_cell_2',
     'processed_grid_cell_3', 'processed_grid_cell_4', 'processed_grid_cell_5',
@@ -161,8 +161,8 @@ var isWithin5kmUplands = uplandsDist.lte(5000).unmask(0);
 // =================================================================================
 
 // Load Geometries
-var ecoregions = ee.FeatureCollection("projects/ee-krismueller134/assets/Mesic/Misc/biome_clipped_reduced_eight_ecoregions");
-var sagebrushBiome = ee.FeatureCollection("projects/ee-krismueller134/assets/shiftingResilience_Assets/Sagebrush_Biome");
+var ecoregions = ee.FeatureCollection("projects/ee-krismueller134/assets/shared_inputs/ecoregions_eight");
+var sagebrushBiome = ee.FeatureCollection("projects/ee-krismueller134/assets/shared_inputs/sagebrush_biome");
 var sagebrushBiomeGeom = sagebrushBiome.geometry().dissolve();
 
 var greatBasinGeom = ecoregions.filter(ee.Filter.inList('na_l3name', greatBasin)).geometry().dissolve();

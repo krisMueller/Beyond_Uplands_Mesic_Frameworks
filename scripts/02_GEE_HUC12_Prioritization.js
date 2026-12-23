@@ -24,7 +24,7 @@
 //  Import DGO Features (Valley Bottom Segments)
 // ------------------------------------------------
 {
-  var basePath = 'projects/ee-krismueller134/assets/Mesic/ch2/final_app_layers/dgoMetricsOutput_processed/';
+  var basePath = 'projects/ee-krismueller134/assets/BeyondUplands_manuscript/valley_bottom_metrics_2025_10/';
   var assetSuffixes = [
     'processed_grid_cell_0', 'processed_grid_cell_1', 'processed_grid_cell_2',
     'processed_grid_cell_3', 'processed_grid_cell_4', 'processed_grid_cell_5',
@@ -142,7 +142,7 @@ var isWithin5km2020Core = createBufferMask(scd2020Core, dgoMask, nonDevelopedMas
 var isWithin5km2020Growth = createBufferMask(scd2020Growth, dgoMask, nonDevelopedMask, cropLandcoverMask).rename('isWithin5km2020Growth');
 
 // Ownership (Public vs Private)
-var padus = ee.FeatureCollection("projects/ee-krismueller134/assets/Misc/biome_clipped_landOwnership_2025");
+var padus = ee.FeatureCollection("projects/ee-krismueller134/assets/shared_inputs/land_ownership_2025");
 var ownNames = ['Bureau of Land Management', 'Forest Service', 'U.S. Fish and Wildlife Service', 'National Park Service', 'State Land Board', 'State Department of Land', 'State Fish and Wildlife', 'Other or Unknown State Land'];
 var publicImg = ee.Image().paint(padus.filter(ee.Filter.inList('MngNm_Desc', ownNames)), 1).rename('isPublic').unmask();
 
@@ -154,7 +154,7 @@ var publicLands = publicImg.eq(1).rename('isPublic').updateMask(dgoMask.eq(1)).r
 //  4. HUC12 AGGREGATION & METRIC CALCULATION
 // =================================================================================
 
-var HUC12 = ee.FeatureCollection("projects/ee-krismueller134/assets/Mesic/Misc/sagebrushBiome_clipped_huc12_watersheds");
+var HUC12 = ee.FeatureCollection("projects/ee-krismueller134/assets/shared_inputs/watersheds_HUC12");
 var pixelArea = ee.Image.pixelArea();
 
 // Define Images for Reduction (Only those used in R)
