@@ -56,7 +56,10 @@
 var nass = ee.ImageCollection("USDA/NASS/CDL");
 
 // Non-Developed Mask
-var nonDevelopedMask = nass.select('cropland')
+// 2025 is left out: mosaic() puts the newest year on top, which would change the paper's results.
+var nonDevelopedMask = nass
+  .filter(ee.Filter.neq('system:index', '2025'))
+  .select('cropland')
   .map(function(image) {
     var developed = image.eq(82).or(image.gte(121).and(image.lte(124)));
     return developed;
@@ -79,7 +82,10 @@ var dgoMask = ee.Image().paint(filteredCollection, 1).rename('isDgo').reproject(
 //  2. VEGETATION PERSISTENCE LAYERS
 // =================================================================================
 
-var ndviCollection = ee.ImageCollection("projects/ee-krismueller134/assets/Mesic/FinalLayers/PeriodMeanNdviCollection")
+var ndviCollection = ee.ImageCollection("projects/wlfw-um/assets/mesic/application_assets/PeriodMeanNdviCollection")
+  // Paper period: 1984-2024 without 2012 = 40 years. The source collection keeps growing.
+  .filter(ee.Filter.gte('year', 1984))
+  .filter(ee.Filter.lte('year', 2024))
   .filter(ee.Filter.neq('year', 2012));
 
 var standardizedNdviCollection = ndviCollection.map(function(image) {

@@ -38,25 +38,11 @@ var northernGreatPlains = "Northwestern Glaciated Plains";
 // The resulting 'filteredCollection' is used to create the DGO mask.
 
 {
-  var basePath = 'projects/wlfw-um/assets/mesic/dgoMetricsOutput_processed_new/';
-
+  var basePath = 'projects/ee-krismueller134/assets/Mesic/ch2/final_app_layers/dgoMetricsOutput_processed/';
   var assetSuffixes = [
-   '20260324_DgoMetrics_processed_cell_0',
-  '20260324_DgoMetrics_processed_cell_1',
-  '20260324_DgoMetrics_processed_cell_2',
-  '20260324_DgoMetrics_processed_cell_3',
-  '20260324_DgoMetrics_processed_cell_4_sub_0',
-  '20260324_DgoMetrics_processed_cell_4_sub_1',
-  '20260324_DgoMetrics_processed_cell_4_sub_2',
-  '20260324_DgoMetrics_processed_cell_4_sub_3',
-  '20260324_DgoMetrics_processed_cell_4_sub_4',
-  '20260324_DgoMetrics_processed_cell_4_sub_5',
-  '20260324_DgoMetrics_processed_cell_4_sub_6',
-  '20260324_DgoMetrics_processed_cell_4_sub_7',
-  '20260324_DgoMetrics_processed_cell_5',
-  '20260324_DgoMetrics_processed_cell_6',
-  '20260324_DgoMetrics_processed_cell_7',
-  '20260324_DgoMetrics_processed_cell_8'
+    'processed_grid_cell_0', 'processed_grid_cell_1', 'processed_grid_cell_2',
+    'processed_grid_cell_3', 'processed_grid_cell_4', 'processed_grid_cell_5',
+    'processed_grid_cell_6', 'processed_grid_cell_7', 'processed_grid_cell_8'
   ];
 
   var mergedCollection = ee.FeatureCollection(assetSuffixes.map(function(suffix) {
@@ -92,7 +78,10 @@ var northernGreatPlains = "Northwestern Glaciated Plains";
 var nass = ee.ImageCollection("USDA/NASS/CDL");
 
 // Non-Developed Area Mask
-var nonDevelopedMask = nass.select('cropland')
+// 2025 is left out: mosaic() puts the newest year on top, which would change the paper's results.
+var nonDevelopedMask = nass
+  .filter(ee.Filter.neq('system:index', '2025'))
+  .select('cropland')
   .map(function(image) {
     var developed = image.eq(82).or(image.gte(121).and(image.lte(124)));
     return developed;
@@ -102,7 +91,7 @@ var nonDevelopedMask = nass.select('cropland')
 // Non-Cultivated Mask (11-year history)
 var cropLandcoverMask = nass
   .sort('system:time_start', false)
-  .filter(ee.Filter.neq('system:index', '2024'))
+  .filter(ee.Filter.inList('system:index', ['2024', '2025']).not())
   .limit(11) 
   .map(function(image) {return image.select('cultivated').eq(2);})
   .sum()
@@ -118,7 +107,10 @@ var dgoMask = ee.Image().paint(filteredCollection, 1).rename('isDgo')
 // =================================================================================
 
 // Green Vegetation Mask (NDVI >= 0.3)
-var ndviCollection = ee.ImageCollection("projects/ee-krismueller134/assets/Mesic/FinalLayers/PeriodMeanNdviCollection")
+var ndviCollection = ee.ImageCollection("projects/wlfw-um/assets/mesic/application_assets/PeriodMeanNdviCollection")
+  // Paper period: 1984-2024 without 2012 = 40 years. The source collection keeps growing.
+  .filter(ee.Filter.gte('year', 1984))
+  .filter(ee.Filter.lte('year', 2024))
   .filter(ee.Filter.neq('year', 2012));
 
 var standardizedNdviCollection = ndviCollection.map(function(image) {
@@ -170,7 +162,7 @@ var isWithin5kmUplands = uplandsDist.lte(5000).unmask(0);
 
 // Load Geometries
 var ecoregions = ee.FeatureCollection("projects/ee-krismueller134/assets/Mesic/Misc/biome_clipped_reduced_eight_ecoregions");
-var sagebrushBiome = ee.FeatureCollection("projects/ee-krismueller134/assets/Misc/Sagebrush_Biome");
+var sagebrushBiome = ee.FeatureCollection("projects/ee-krismueller134/assets/shiftingResilience_Assets/Sagebrush_Biome");
 var sagebrushBiomeGeom = sagebrushBiome.geometry().dissolve();
 
 var greatBasinGeom = ecoregions.filter(ee.Filter.inList('na_l3name', greatBasin)).geometry().dissolve();

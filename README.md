@@ -42,8 +42,9 @@ To keep this repository lightweight, **all input data** (including shapefiles) a
 ├── scripts/
 │   ├── 01_GEE_Biome_Stats.js               # Google Earth Engine: Biome-wide persistence analysis
 │   ├── 02_GEE_HUC12_Prioritization.js      # Google Earth Engine: Aggregation of metrics to HUC12s
-│   ├── 03_R_Conservation_Tiers.R            # R Script: Main classification, tables, and figures
-│   ├── 04_R_Sensitivity_Analysis.R          # R Script: NDVI threshold sensitivity analysis
+│   ├── 03_GEE_Sensitivity_Analysis.js      # Google Earth Engine: Valley bottom sample points for the NDVI threshold test
+│   ├── 04_R_Conservation_Tiers.R            # R Script: Main classification, tables, and figures
+│   ├── 05_R_Sensitivity_Analysis.R          # R Script: NDVI threshold sensitivity analysis
 │   └── outputs/
 │       ├── figures/    # Generated figures (gitignored)
 │       ├── tables/     # Generated summary tables (gitignored)
@@ -67,7 +68,7 @@ You must download the input shapefiles to run the replication script.
 
     -   `tl_2022_us_state.shp` (and sidecars)
     -   `YYYYMMDD_HUC12_DGO_proportions_Metrics_SHP.shp` (and sidecars)
-    -   `YYYYMMDD_valleyBottom_persistence_stratifiedSample_75k.csv` (required for script 04)
+    -   `YYYYMMDD_valleyBottom_persistence_stratifiedSample_75k.csv` (required for script 05)
 
 ------------------------------------------------------------------------
 
@@ -87,7 +88,7 @@ This codebase utilizes **R (v4.3 or higher)**.
 
 You can reproduce the manuscript's figures, tables, and the final classified spatial dataset using the provided R script.
 
-1.  **Open Project:** Open the `scripts/03_R_Conservation_Tiers.R` file in RStudio.
+1.  **Open Project:** Open the `scripts/04_R_Conservation_Tiers.R` file in RStudio.
 2.  **Set Working Directory:** Ensure your working directory is set to the **root** of this repository.
     -   *RStudio Tip:* Go to `Session` -\> `Set Working Directory` -\> `To Project Directory`.
     -   *Check:* The script expects to find data in `data/input_data/`.
@@ -105,7 +106,7 @@ All outputs are written to `scripts/outputs/` and are gitignored (not stored on 
 
 ### Sensitivity Analysis
 
-`04_R_Sensitivity_Analysis.R` validates the NDVI threshold choice by comparing persistence estimates across alternative thresholds. Run this script independently from the `scripts/` directory after downloading the stratified sample CSV (`YYYYMMDD_valleyBottom_persistence_stratifiedSample_75k.csv`) from Zenodo.
+`05_R_Sensitivity_Analysis.R` validates the NDVI threshold choice by comparing persistence estimates across alternative thresholds. Run this script independently from the `scripts/` directory after downloading the stratified sample CSV (`YYYYMMDD_valleyBottom_persistence_stratifiedSample_75k.csv`) from Zenodo.
 
 ------------------------------------------------------------------------
 
